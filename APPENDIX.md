@@ -4,7 +4,7 @@
 
 ---
 
-## 1. Fitted Parameters & Transition Matrices (10-Fold LOGO Averages)
+## 1. Fitted Parameters & Transition Matrices (10-Fold Leave One Game out Averages)
 
 All values below are averaged across the 10 leave-one-game-out (LOGO) fits produced by `scripts/02_franks_baseline.py` and `scripts/03_fit_shell_spots.py` (full per-fold values are saved in `outputs/02_franks_baseline/franks_logo_fold_params.csv` and `outputs/03_shell_spots/shell6_logo_fold_params.csv`).
 
@@ -139,7 +139,7 @@ Each defender splits one unit of attention among the five offensive players. The
 
 ### Data Preparation
 
-Of the 2,055 chances across ten games, 1,514 met the initial criteria and 1,501 contributed at least one frame to the analysis. For each usable, non-transition chance, [`01_prepare_data.py`](scripts/01_prepare_data.py) starts at the first frontcourt frame and stops before the first shot release, turnover, foul, or end of the chance, whichever comes first. Each chance must have a known direction of play, five players listed for each team and a valid frame interval.
+Of the 2,055 chances across ten games, 1,514 met the initial criteria and 1,501 provided at least one frame for the analysis. For each usable, non-transition chance, [`01_prepare_data.py`](scripts/01_prepare_data.py) starts at the first frontcourt frame and stops before the first shot release, turnover, foul, or end of the chance. Each chance must have a known direction of play, five players listed for each team and a valid frame interval.
 
 | Filtering step | Frames remaining |
 | :---- | ----: |
@@ -170,7 +170,7 @@ In [`05_open_man_analysis.py`](scripts/05_open_man_analysis.py), `_ball_reaches_
 
 ### Expected Points
 
-The analysis values the first shot of each chance by multiplying its point value (two or three) by SkillCorner’s estimated make probability (`shotQuality`). Each free throw adds 0.765 expected points, based on the sample’s free-throw percentage (329 of 430). Turnovers are worth zero. The analysis excludes chances without a measurable outcome.
+Expected points are calculated by multiplying a shot's point value (two or three) by SkillCorner’s estimated make probability (`shotQuality`). Each free throw is equivalent to 0.765 expected points, based on the sample’s free-throw percentage (329 of 430). Turnovers are worth zero. The analysis excludes chances without a measurable outcome.
 
 The unadjusted comparison counts each of the 789 chances once. A chance counts as reached if the ball reaches at least one open player within two seconds of the model confirming his opening.
 
